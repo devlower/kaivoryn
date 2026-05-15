@@ -9,7 +9,7 @@ different configuration without import-time side effects.
 from fastapi import FastAPI
 
 from kaivoryn_api import __version__
-from kaivoryn_api.routes import health
+from kaivoryn_api.routes import health, users
 
 
 def create_app() -> FastAPI:
@@ -21,6 +21,7 @@ def create_app() -> FastAPI:
     )
 
     app.include_router(health.router)
+    app.include_router(users.router)
 
     return app
 
